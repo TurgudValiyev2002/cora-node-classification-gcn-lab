@@ -1,0 +1,3 @@
+model,accuracy,macro_f1
+features_only_logistic_regression,1.0,1.0
+graph_smoothed_features,1.0,1.0
