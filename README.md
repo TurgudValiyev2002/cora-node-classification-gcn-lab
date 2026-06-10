@@ -1,5 +1,10 @@
 # Cora-Style Node Classification with Graph Smoothing
 
+![Project overview](assets/readme_project_overview.png)
+
+Figure: node-classification workflow using features and graph-smoothed features.
+
+
 ## Motivation
 
 Node classification is a central task in graph neural networks. The goal is to predict node labels using both node features and graph structure.
