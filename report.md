@@ -1,29 +1,25 @@
-# Report: Cora-Style Node Classification
+# One-Page Report: Real Cora Node Classification with GCN
 
 ## Motivation
 
-We studied node classification to understand how graph structure can support prediction.
+The previous version used synthetic Cora-style data and achieved perfect accuracy, which was not credible. We replaced it with the real Cora citation network and implemented a true GCN.
 
 ## Dataset
 
-The dataset is a controlled Cora-style graph with 240 nodes, 603 edges, 3 classes, and 24-dimensional features.
+The Cora dataset contains 2,708 papers, 5,429 citation edges, 1,433 bag-of-words features, and 7 topic classes. We used 216 training nodes, 996 validation nodes, and 1,496 test nodes.
 
 ## Method
 
-We compared logistic regression on original node features with logistic regression on graph-smoothed features.
-
-## Hyperparameters
-
-The test split was 35 percent. Graph smoothing used `alpha=0.6`. Logistic regression used `max_iter=1000`.
+We compared logistic regression on node features with a two-layer PyTorch GCN. The GCN uses normalized adjacency, hidden size 32, dropout 0.5, Adam optimizer, learning rate 0.01, weight decay 0.0005, and early stopping.
 
 ## Results
 
-Both models achieved 1.0000 accuracy and 1.0000 macro F1.
+Feature-only logistic regression achieved 0.5842 accuracy and 0.5388 macro F1. The two-layer GCN achieved 0.8382 accuracy and 0.8191 macro F1.
 
 ## Interpretation
 
-The node features are already very separable, so graph smoothing does not improve the result. The value of the project is showing the mechanism of neighbor-based feature mixing.
+The graph structure clearly helps. The GCN improves because it combines each paper's features with citation-neighbor information. The result is no longer a perfect synthetic score; it is a realistic real-dataset graph learning result.
 
 ## Conclusion
 
-The project gives a simple explanation of GCN intuition. A real Cora + GCN experiment should be the next step.
+Project 17 is now a real Cora GCN lab. The main conclusion is that citation structure improves node classification compared with features alone.

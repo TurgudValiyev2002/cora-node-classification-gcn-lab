@@ -1,2 +1,2 @@
-nodes,edges,density,classes
-240,603,0.021,3
+nodes,directed_edges_raw,features,classes,train_nodes,validation_nodes,test_nodes,best_epoch,epochs_run
+2708,5429,1433,7,216,996,1496,27,52

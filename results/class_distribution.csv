@@ -1,0 +1,8 @@
+class_id,class_name,count
+0,Case_Based,298
+1,Genetic_Algorithms,418
+2,Neural_Networks,818
+3,Probabilistic_Methods,426
+4,Reinforcement_Learning,217
+5,Rule_Learning,180
+6,Theory,351

@@ -1,59 +1,82 @@
-# Cora-Style Node Classification with Graph Smoothing
+# Real Cora Node Classification with a GCN
 
 ![Project overview](assets/readme_project_overview.png)
 
-Figure: node-classification workflow using features and graph-smoothed features.
-
+Figure: Cora papers are represented as nodes, citation links form the graph, bag-of-words vectors are node features, and a two-layer GCN predicts paper topics.
 
 ## Motivation
 
-Node classification is a central task in graph neural networks. The goal is to predict node labels using both node features and graph structure.
+The earlier version used a synthetic Cora-style graph and produced perfect accuracy. That was not a useful graph neural network result. This version uses the real Cora citation dataset and trains a real two-layer GCN in PyTorch.
 
 ## Project Goal
 
-We compared a feature-only classifier with a graph-smoothed feature classifier. This gives a simple approximation of the idea behind graph convolution: node representations can improve by mixing information from neighbors.
+We compare a feature-only logistic regression baseline with a graph convolutional network. The goal is to test whether using graph structure improves node classification.
 
 ## Dataset
 
-We used a controlled Cora-style citation graph with 240 nodes, 3 classes, and 24-dimensional node features. It is not the real Cora dataset. The graph has stronger connections inside the same class and weaker connections across classes.
+We use the real Cora citation network from the LINQS dataset collection.
+
+- Nodes: 2,708 papers
+- Raw citation edges: 5,429
+- Features: 1,433 bag-of-words indicators
+- Classes: 7 paper topics
+- Train nodes: 216
+- Validation nodes: 996
+- Test nodes: 1,496
+
+The dataset is downloaded into `data/`, which is ignored by Git.
 
 ## Tools
 
-Python, NumPy, pandas, scikit-learn, NetworkX, and matplotlib.
+Python, PyTorch, NetworkX, NumPy, pandas, scikit-learn, and matplotlib.
 
-## Method
+## Methods
 
-We trained logistic regression on original node features and on graph-smoothed features. Graph smoothing combined each node's features with the average features of its neighbors.
+We evaluated:
 
-## Hyperparameters
+- Logistic regression on paper features only
+- Two-layer GCN using normalized citation adjacency
 
-- Classes: 3
-- Nodes per class: 80
-- Feature dimension: 24
-- Test split: 35 percent
-- Smoothing weight: `alpha=0.6`
-- Classifier: `LogisticRegression(max_iter=1000, random_state=42)`
+The GCN uses:
+
+- Hidden dimension: 32
+- Dropout: 0.5
+- Optimizer: Adam
+- Learning rate: 0.01
+- Weight decay: 0.0005
+- Early stopping patience: 25 epochs
 
 ## Results
 
 | Model | Accuracy | Macro F1 |
 |---|---:|---:|
-| Features only logistic regression | 1.0000 | 1.0000 |
-| Graph-smoothed features | 1.0000 | 1.0000 |
+| Features-only logistic regression | 0.5842 | 0.5388 |
+| Two-layer GCN | 0.8382 | 0.8191 |
 
-The graph has 240 nodes, 603 edges, density 0.0210, and 3 classes.
+![GCN training curve](results/gcn_training_curve.png)
+
+![Cora graph sample](results/cora_graph_sample.png)
+
+Result files:
+
+- `results/node_classification_metrics.csv`
+- `results/graph_summary.csv`
+- `results/class_distribution.csv`
+- `results/gcn_training_history.csv`
 
 ## Interpretation
 
-Both models achieved perfect accuracy because the controlled node features are already highly separable. Graph smoothing did not improve the score, but it demonstrates how neighbor information can be included.
+The result is now realistic and meaningful. The feature-only baseline is much lower because it ignores citation structure. The GCN improves accuracy by using neighbors through the normalized adjacency matrix.
+
+This does not mean the GCN is perfect. The split is small on training labels, and performance depends on the split, hidden size, and early stopping. But unlike the old synthetic version, this is a real graph learning experiment.
 
 ## Conclusion
 
-This project explains the intuition behind GCN-style representation mixing. A stronger version should use the real Cora dataset and a true GCN implementation in PyTorch Geometric.
+This project now uses real Cora and a true GCN. The main finding is that graph structure helps node classification: the GCN reaches 83.82% accuracy compared with 58.42% for feature-only logistic regression.
 
 ## How To Run
 
 ```bash
 pip install -r requirements.txt
-python 1_cora_style_node_classification.py
+python 1_real_cora_gcn.py
 ```
