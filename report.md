@@ -2,7 +2,7 @@
 
 ## Motivation
 
-The previous version used synthetic Cora-style data and achieved perfect accuracy, which was not credible. We replaced it with the real Cora citation network and implemented a true GCN.
+We use the real Cora citation network and implement a true two-layer GCN for node classification.
 
 ## Dataset
 
@@ -18,8 +18,8 @@ Feature-only logistic regression achieved 0.5842 accuracy and 0.5388 macro F1. T
 
 ## Interpretation
 
-The graph structure clearly helps. The GCN improves because it combines each paper's features with citation-neighbor information. The result is no longer a perfect synthetic score; it is a realistic real-dataset graph learning result.
+The graph structure clearly helps. The GCN improves because it combines each paper's features with citation-neighbor information.
 
 ## Conclusion
 
-Project 17 is now a real Cora GCN lab. The main conclusion is that citation structure improves node classification compared with features alone.
+Project 17 is a real Cora GCN lab. The main conclusion is that citation structure improves node classification compared with features alone.

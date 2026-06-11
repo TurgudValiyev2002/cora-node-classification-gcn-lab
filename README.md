@@ -6,7 +6,7 @@ Figure: Cora papers are represented as nodes, citation links form the graph, bag
 
 ## Motivation
 
-The earlier version used a synthetic Cora-style graph and produced perfect accuracy. That was not a useful graph neural network result. This version uses the real Cora citation dataset and trains a real two-layer GCN in PyTorch.
+This project uses the real Cora citation dataset and trains a two-layer GCN in PyTorch. The aim is to test whether citation structure improves paper-topic classification beyond node features alone.
 
 ## Project Goal
 
@@ -66,13 +66,13 @@ Result files:
 
 ## Interpretation
 
-The result is now realistic and meaningful. The feature-only baseline is much lower because it ignores citation structure. The GCN improves accuracy by using neighbors through the normalized adjacency matrix.
+The result is realistic and meaningful. The feature-only baseline is much lower because it ignores citation structure. The GCN improves accuracy by using neighbors through the normalized adjacency matrix.
 
-This does not mean the GCN is perfect. The split is small on training labels, and performance depends on the split, hidden size, and early stopping. But unlike the old synthetic version, this is a real graph learning experiment.
+This does not mean the GCN is perfect. The split is small on training labels, and performance depends on the split, hidden size, and early stopping.
 
 ## Conclusion
 
-This project now uses real Cora and a true GCN. The main finding is that graph structure helps node classification: the GCN reaches 83.82% accuracy compared with 58.42% for feature-only logistic regression.
+This project uses real Cora and a true GCN. The main finding is that graph structure helps node classification: the GCN reaches 83.82% accuracy compared with 58.42% for feature-only logistic regression.
 
 ## How To Run
 
